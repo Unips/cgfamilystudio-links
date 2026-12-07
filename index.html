@@ -21,10 +21,11 @@
   --accent-text: #C77DFF; --text: #F8F9FA; --muted: #94A3B8; --glow: 0 0 22px rgba(157, 0, 255, .45), 0 0 2px rgba(157, 0, 255, .9);
   --on-accent: #F8F9FA; --toggle-track: #26364B; --toggle-knob: #F8F9FA; color-scheme: dark; }
 /* W3a: the light theme (same values as the website's light tokens; every text pair passes WCAG AA) */
-:root[data-theme="light"] { --bg: #F8F9FA; --surface: #FFFFFF; --panel: #EEF1F5; --line: rgba(157, 0, 255, .28);
-  --page-grid: rgba(30, 43, 60, .06);
+:root[data-theme="light"] { --bg: #F8F9FA; --surface: #FFFFFF; --panel: #EEF1F5; --line: rgba(30, 43, 60, .12);
+  --page-grid: rgba(30, 43, 60, .045);
+  --shadow: 0 1px 2px rgba(30, 43, 60, .05), 0 8px 24px -12px rgba(30, 43, 60, .2);
   --accent: #9D00FF; --accent-text: #7A00C7; --text: #1E2B3C; --muted: #4B5565;
-  --glow: 0 0 16px rgba(157, 0, 255, .26), 0 0 2px rgba(157, 0, 255, .6); --toggle-track: #E2E8F0; --toggle-knob: #1E2B3C;
+  --glow: 0 6px 18px -6px rgba(157, 0, 255, .45), 0 0 0 1px rgba(157, 0, 255, .25); --toggle-track: #E2E8F0; --toggle-knob: #1E2B3C;
   color-scheme: light; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text);
@@ -105,6 +106,10 @@ footer svg { width: 22px; height: 22px; fill: var(--text); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
 body { position: relative; }
 @media (prefers-reduced-motion: reduce) { .tt-knob { transition: none; } }
+/* U2: the light theme's cards: white, a thin slate line, a soft shadow (the dark theme is unchanged) */
+:root[data-theme="light"] .rc, :root[data-theme="light"] .vm, :root[data-theme="light"] .vr, :root[data-theme="light"] .prod,
+:root[data-theme="light"] .btn, :root[data-theme="light"] footer nav a { box-shadow: var(--shadow); }
+:root[data-theme="light"] .btn { background: var(--surface); }
 </style>
 </head>
 <body>
