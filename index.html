@@ -110,9 +110,43 @@ body { position: relative; }
 :root[data-theme="light"] .rc, :root[data-theme="light"] .vm, :root[data-theme="light"] .vr, :root[data-theme="light"] .prod,
 :root[data-theme="light"] .btn, :root[data-theme="light"] footer nav a { box-shadow: var(--shadow); }
 :root[data-theme="light"] .btn { background: var(--surface); }
+:root { --panel: var(--surface); --accent-soft: rgba(157, 0, 255, .14); --accent-line: rgba(157, 0, 255, .36); }
+/* promo.css — E2: the slim sale banner (only in builds that carry an approved sale). Colours are the site's tokens. */
+.promo-bar { position: relative; overflow: hidden; background: linear-gradient(90deg, var(--panel), var(--accent-soft) 50%, var(--panel));
+  border-bottom: 1px solid var(--accent-line); }
+/* U2: the light theme's banner: a clear lavender band (its colours are site.css tokens, slate words 11:1 on it) */
+:root[data-theme="light"] .promo-bar { background: linear-gradient(90deg, var(--promo-a), var(--promo-b) 50%, var(--promo-a)); border-bottom-color: var(--promo-line); }
+.promo-bar[hidden] { display: none; }
+.promo-in { max-width: 1200px; margin: 0 auto; min-height: 44px; padding: 8px 52px 8px 16px; display: flex;
+  align-items: center; justify-content: center; }
+.promo-link { display: inline-block; padding: 4px 0; color: var(--text); font-weight: 600; font-size: .95rem; line-height: 1.35; text-align: center;
+  text-decoration: none; overflow-wrap: anywhere; }
+.promo-link:hover, .promo-link:focus-visible { text-decoration: underline; }
+.promo-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.promo-x:hover, .promo-x:focus-visible { background: var(--accent-soft); }
+.promo-bar.in { animation: promo-slide .45s ease-out both; }
+.promo-bar.in::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(248, 249, 250, .14) 50%, transparent 70%);
+  transform: translateX(-100%); animation: promo-shine 1.6s .5s ease-out 1 both; }
+@keyframes promo-slide { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes promo-shine { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .promo-bar.in { animation: none; }
+  .promo-bar.in::after { display: none; animation: none; }
+}
+/* W2a: the Toolkit page's sale price (shown by promo.js only inside the sale window) */
+.price-wrap { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2); }
+.price-wrap.on-sale [data-price-of] { text-decoration: line-through; color: var(--muted); font-size: .85em; }
+.sale-price { color: var(--text); font-weight: 700; display: inline-flex; align-items: baseline; gap: var(--s2); }
+.sale-tag { font: 400 var(--fs-label)/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bg);
+  background: var(--accent-text); border-radius: 4px; padding: 2px 6px; }
+.tk-prices .sale-price { font-family: var(--head); font-size: 1.9rem; font-weight: 400; letter-spacing: .03em; }
+
 </style>
 </head>
 <body>
+<div class="promo-bar" data-promo="yearend27" data-start="1798223400000" data-end="1798914599000" data-k="eyJ0IjogIlllYXItZW5kIHNhbGU6IDI1JSBvZmYgUmlnLUFuaW0gVG9vbGtpdCBQcm8gd2l0aCBjb2RlIFlFQVJFTkQyNyDigJQgdW50aWwgMiBKYW4sIDIzOjU5IElTVC4iLCAidSI6ICJodHRwczovL2NnZmFtaWx5c3R1ZGlvLmd1bXJvYWQuY29tL2wvY2dmcy1yaWctYW5pbS10b29sa2l0LXByby9ZRUFSRU5EMjc/dXRtX3NvdXJjZT1wcm9tbyZ1dG1fbWVkaXVtPWxpbmtfcGFnZSZ1dG1fY2FtcGFpZ249eWVhcmVuZDI3IiwgImMiOiAiWUVBUkVORDI3In0=" hidden><div class="promo-in"><a class="promo-link" href="#" rel="noopener"></a><button class="promo-x" type="button" aria-label="Hide this offer">×</button></div></div>
 <button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="Light theme" data-theme-toggle>
 <span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span></button>
 <main>
@@ -135,5 +169,6 @@ body { position: relative; }
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", light ? "#F8F9FA" : "#1E2B3C");
     try { localStorage.setItem("cgfs-theme", light ? "light" : "dark"); } catch (e) {}
     sync(); }); })();</script>
+<script src="promo.js" defer></script>
 </body>
 </html>
